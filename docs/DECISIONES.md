@@ -49,3 +49,31 @@
 **Decisión**: Usar clases fijas (`lg:grid-cols-4`) en StatsCounter en vez de dinámicas (`lg:grid-cols-${n}`).
 
 **Motivo**: Tailwind JIT no detecta clases construidas dinámicamente con template literals. El CSS nunca se genera.
+
+## 8. Encabezados interiores en "velo oscuro"
+
+**Fecha**: 9-dic-2026. **Pedido por**: Guillermo (campaña de ChatGPT Ads a `/tasar`). **Aprobado por**: Gastón y Guillermo, opción D entre cuatro (A velo claro, B foto suave, C oscuro, D velo oscuro). Capturas de las opciones en `docs/propuestas-encabezado/`.
+
+**Decisión**: Los encabezados de las páginas interiores (`PageHero`: Quiero vender, Contacto, Inversores, Emprendimientos, Propiedades; y `TasarHero`) pasan de texto gris sobre la foto de Palermo lavada a: fondo azul noche del home (`#0f1923`) sólido detrás del texto, que se abre hacia la foto a color a la derecha. Texto blanco. En celular y tablet (menos de 1024 px) el velo es parejo porque el texto ocupa casi todo el ancho. Las clases viven en `lib/hero.ts`.
+
+**Motivo**: La bajada medía 3,25:1 de contraste en su peor punto y la parte en cursiva del título quedaba por debajo de 4,5:1 casi entera. Con el velo oscuro la bajada queda en ≈9:1 y la cursiva en ≈7-8:1. El azul es el mismo del hero del home, así que la web gana coherencia en vez de sumar un color nuevo.
+
+**Trade-off**: Las páginas interiores dejan de abrir en tono claro. La navbar sigue clara (crema) en las interiores, sobre el encabezado oscuro.
+
+## 9. Mensaje de WhatsApp propio en /tasar
+
+**Fecha**: 9-dic-2026. **Pedido por**: Guillermo.
+
+**Decisión**: En `/tasar` el botón flotante (compu) y la barra de celular abren WhatsApp con "Hola, me interesa tasar mi propiedad". En el resto de la web el mensaje general es "Hola, me comunico desde la web de Lexinton Propiedades.". Configuración en `lib/whatsapp.ts` (`PAGE_MESSAGES`).
+
+**Motivo**: `/tasar` es la página de destino de la campaña de ChatGPT Ads; el mensaje distinto permite reconocer en WhatsApp los contactos que vienen de ahí. El link del anuncio lleva `?utm_source=chatgpt` (lo pone Guillermo).
+
+## 10. Burbuja de Cliengo por encima de la barra de celular
+
+**Fecha**: 9-dic-2026.
+
+**Decisión**: En celular (< 640 px) la burbuja de Cliengo (`#chatIframe.collapsed-height`) y su saludo (`#popupIframe`) se suben 52 px con CSS en `app/globals.css`, para que no tapen el botón "Tasar inmueble" de la barra fija (`MobileSticky`). Con el chat abierto no se toca nada (ocupa la pantalla). En compu queda la posición de Cliengo.
+
+**Motivo**: En `/tasar`, la página de la campaña, la burbuja tapaba la mitad del botón principal en celular.
+
+**Trade-off**: Depende de los ids y clases que hoy usa Cliengo (`chatIframe`, `popupIframe`, `collapsed-height`) y de su `bottom` inline (0 y 85 px). Si Cliengo los cambia, la burbuja vuelve a su lugar original (no se rompe nada, solo vuelve a tapar). La carga del script no se tocó.

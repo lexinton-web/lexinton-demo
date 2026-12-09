@@ -1,10 +1,15 @@
 'use client'
 
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { whatsappUrl } from '@/lib/whatsapp'
+
 export default function MobileSticky() {
+  const pathname = usePathname()
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden flex border-t border-gray-200 bg-white/95 backdrop-blur-sm">
       <a
-        href="https://wa.me/5491131519928"
+        href={whatsappUrl(pathname)}
         target="_blank"
         rel="noopener noreferrer"
         className="flex-1 flex items-center justify-center gap-2.5 py-4 text-[11.5px] font-bold tracking-[0.12em] uppercase text-gray-800 border-r border-gray-200 hover:bg-gray-100 transition-colors duration-200"
@@ -12,12 +17,12 @@ export default function MobileSticky() {
         <WhatsAppIcon />
         WhatsApp
       </a>
-      <a
+      <Link
         href="/tasar"
         className="flex-1 flex items-center justify-center gap-2 py-4 text-[11.5px] font-bold tracking-[0.12em] uppercase text-gray-800 hover:bg-gray-100 transition-colors duration-200"
       >
         Tasar inmueble
-      </a>
+      </Link>
     </div>
   )
 }

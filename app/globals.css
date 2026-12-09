@@ -52,3 +52,15 @@ body {
   .text-balance { text-wrap: balance; }
   .ease-premium { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 }
+
+/*
+ * Cliengo en celular: la burbuja y el saludo se suben por encima de la barra fija
+ * de MobileSticky (≈50px, sm:hidden) para no tapar "Tasar inmueble".
+ * Cliengo los posiciona con estilos inline (bottom: 0 / 85px), por eso !important.
+ * Solo con el chat cerrado (.collapsed-height); abierto ocupa la pantalla y no se toca.
+ * No cambia la carga del script (components/CliengoScript.tsx).
+ */
+@media (max-width: 639px) {
+  #chatIframe.collapsed-height { bottom: 52px !important; }
+  #popupIframe { bottom: 137px !important; }
+}

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { LinkedInIcon, InstagramIcon, FacebookIcon, YouTubeIcon } from '@/components/icons/social'
+import { whatsappUrl } from '@/lib/whatsapp'
 
 const officeLinks = [
   {
@@ -114,7 +115,7 @@ export default function Footer() {
         <div className="mt-12 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-400">
           <span>© {new Date().getFullYear()} Lexinton Propiedades. Todos los derechos reservados.</span>
           <a
-            href="https://wa.me/5491131519928"
+            href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-gray-400 hover:text-gray-700 transition-colors duration-200"

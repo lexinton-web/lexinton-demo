@@ -39,7 +39,7 @@ export default function Navbar() {
         dark ? 'bg-lx-cream border-b border-lx-line' : 'bg-transparent',
       )}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-6 xl:gap-8">
 
         {/* Logo */}
         <Link href="/" className="shrink-0">
@@ -54,13 +54,13 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-8 flex-1 justify-center">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-8 flex-1 justify-center">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               className={cn(
-                'text-[11.5px] font-semibold tracking-[0.15em] uppercase transition-colors duration-200',
+                'text-[11.5px] font-semibold tracking-[0.15em] uppercase whitespace-nowrap transition-colors duration-200',
                 dark ? 'text-lx-stone hover:text-lx-ink' : 'text-white/95 hover:text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]',
               )}
             >
@@ -71,7 +71,8 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="hidden md:flex items-center gap-5 shrink-0">
-          <div className="flex items-center gap-3">
+          {/* Redes: solo desde xl; entre lg y xl no entran junto al menú (también están en el footer) */}
+          <div className="flex lg:hidden xl:flex items-center gap-3">
             <a href="https://www.instagram.com/lexintonpropiedades/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={cn('transition-colors duration-200', dark ? 'text-gray-400 hover:text-gray-700' : 'text-white/60 hover:text-white')}>
               <InstagramIcon className="w-4 h-4" />
             </a>
@@ -85,7 +86,7 @@ export default function Navbar() {
               <YouTubeIcon className="w-4 h-4" />
             </a>
           </div>
-          <a
+          <Link
             href="/tasar"
             className={cn(
               'text-[10.5px] font-bold tracking-[0.14em] uppercase px-5 py-2.5 border transition-all duration-200',
@@ -95,7 +96,7 @@ export default function Navbar() {
             )}
           >
             Tasar inmueble
-          </a>
+          </Link>
         </div>
 
         {/* Mobile toggle */}
@@ -126,14 +127,14 @@ export default function Navbar() {
                 <span className="text-[12px] font-semibold tracking-[0.12em] uppercase">{link.label}</span>
               </Link>
             ))}
-            <a
+            <Link
               href="/tasar"
               onClick={() => setMenuOpen(false)}
               className="mt-3 flex items-center justify-center gap-2 text-center text-[11px] font-bold tracking-[0.14em] uppercase px-5 py-3 border border-lx-ink text-lx-ink"
             >
               <Icon icon="solar:home-angle-linear" className="w-4 h-4 text-[#C41230]" />
               Tasar inmueble
-            </a>
+            </Link>
             <div className="flex items-center justify-center gap-5 mt-4 pt-4 border-t border-lx-line">
               <a href="https://www.linkedin.com/company/lexinton-propiedades/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-lx-stone hover:text-lx-ink transition-colors">
                 <LinkedInIcon className="w-5 h-5" />

@@ -1,13 +1,13 @@
-// components/WhatsAppButton.tsx
-// Botón flotante de WhatsApp — visible en todas las páginas vía layout.tsx
-// Posicionado encima del widget de Cliengo (bottom-24)
+'use client'
+
+// Botón flotante de WhatsApp (desde sm) — visible en todas las páginas vía layout.tsx.
+// Abajo a la izquierda; Cliengo ocupa la esquina derecha. En celular lo reemplaza MobileSticky.
+
+import { usePathname } from 'next/navigation'
+import { whatsappUrl } from '@/lib/whatsapp'
 
 export function WhatsAppButton() {
-  const phone = '5491131519928' // formato internacional sin + ni espacios
-  const message = encodeURIComponent(
-    'Hola, me comunico desde la web de Lexinton Propiedades.'
-  )
-  const url = `https://wa.me/${phone}?text=${message}`
+  const url = whatsappUrl(usePathname())
 
   return (
     <a
