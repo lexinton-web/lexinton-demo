@@ -77,3 +77,13 @@
 **Motivo**: En `/tasar`, la página de la campaña, la burbuja tapaba la mitad del botón principal en celular.
 
 **Trade-off**: Depende de los ids y clases que hoy usa Cliengo (`chatIframe`, `popupIframe`, `collapsed-height`) y de su `bottom` inline (0 y 85 px). Si Cliengo los cambia, la burbuja vuelve a su lugar original (no se rompe nada, solo vuelve a tapar). La carga del script no se tocó.
+
+## 11. Portada (home) en "lateral"
+
+**Fecha**: 10-dic-2026. **Aprobado por**: Gastón, opción C entre cuatro (A foco suave, B texto abajo, C lateral, D velo parejo). Capturas en `docs/propuestas-portada/`.
+
+**Decisión**: El hero del home sigue con la foto de Palermo a color y texto blanco (pedidos del cliente), pero con azul noche (`#0f1923`) a la izquierda detrás del texto que se abre hacia la foto a la derecha, igual que los encabezados interiores (§8). Texto y buscador alineados a la izquierda. Velo superior para que el menú transparente se lea. Debajo de 1024 px el velo es parejo (75 %). Se sacaron las sombras negras del texto.
+
+**Motivo**: Sin velo, el 58 % del menú y el 26 % de la bajada quedaban por debajo de 4,5:1 de contraste; el texto se sostenía con una sombra negra fuerte que lo ensuciaba. Con la opción C la mediana es ≈15:1 en el menú y ≈14:1 en la bajada, y la portada queda coherente con el resto de las páginas.
+
+**Trade-off**: La mitad izquierda de la foto queda oscurecida en compu, y toda la foto en celular.
