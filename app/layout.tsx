@@ -7,6 +7,7 @@ import { SocialFollowBar } from '@/components/ui/SocialFollowBar'
 import MobileSticky from '@/components/MobileSticky'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { CliengoScript } from '@/components/CliengoScript'
+import { GoogleTagManager } from '@/components/GoogleTagManager'
 import { WhatsAppTracking } from '@/components/WhatsAppTracking'
 import { DEFAULT_OG_IMAGE, HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -81,6 +82,7 @@ export default function RootLayout({
         <MobileSticky />
         <WhatsAppButton />
         <CliengoScript />
+        <GoogleTagManager />
         <WhatsAppTracking />
       </body>
     </html>
