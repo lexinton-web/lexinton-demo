@@ -42,3 +42,9 @@ docs/TRANSFER_BACKUP.md.bak
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# documentación interna: solo local, el repositorio es público
+/docs/
+/auditoria-lexinton.md
+/lh_result*.json
+/scripts/test_leads.py
