@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { Icon } from '@iconify/react'
 import type { TokkoProperty } from '@/lib/tokko/types'
 import { PhoneInput } from '@/components/ui/PhoneInput'
+import { track } from '@/lib/track'
 
 interface Props {
   property?: TokkoProperty
@@ -38,10 +39,12 @@ export function ContactForm({ property, customTitle, customMessage, showProperty
   const [ayuda, setAyuda] = useState('')
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async () => {
     if (!form.nombre || !form.email) return
     setSending(true)
+    setError(null)
     const mensajeFinal = [
       form.mensaje,
       tipoPropiedad ? `Tipo de propiedad: ${tipoPropiedad}` : '',
@@ -50,8 +53,9 @@ export function ContactForm({ property, customTitle, customMessage, showProperty
       ayuda ? `Consulta sobre: ${ayuda}` : '',
     ].filter(Boolean).join('\n')
     const tipoFinal = ayuda || (property ? 'Consulta de propiedad' : tipoPropiedad || 'Consulta general')
+    const formType = property ? 'consulta_propiedad' : 'contacto'
     try {
-      await fetch('/api/leads', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -61,15 +65,29 @@ export function ContactForm({ property, customTitle, customMessage, showProperty
           mensaje: mensajeFinal,
           tipo: tipoFinal,
           propiedad_id: property?.id ?? null,
-          form_type: property ? 'consulta_propiedad' : 'contacto',
+          form_type: formType,
           operation: property?.operations?.[0]?.operation_type ?? null,
           page_url: typeof window !== 'undefined' ? window.location.href : null,
         }),
       })
-      setSent(true)
-      onSuccess?.()
+      if (res.ok) {
+        track('contact_form_submit', {
+          form_type: formType,
+          consulta: tipoFinal,
+          property_id: property?.id ?? null,
+        })
+        setSent(true)
+        onSuccess?.()
+      } else {
+        setError(
+          res.status === 400
+            ? 'Revisá el email: parece incompleto.'
+            : 'No pudimos enviar la consulta. Probá de nuevo o escribinos por WhatsApp.'
+        )
+      }
     } catch (e) {
       console.error(e)
+      setError('No pudimos enviar la consulta. Probá de nuevo o escribinos por WhatsApp.')
     }
     setSending(false)
   }
@@ -216,6 +234,10 @@ export function ContactForm({ property, customTitle, customMessage, showProperty
               text-base focus:border-gray-400 focus:outline-none transition-colors resize-none"
           />
         </div>
+
+        {error && (
+          <p role="alert" className="my-2 text-sm text-[#C41230]">{error}</p>
+        )}
 
         <button
           onClick={handleSubmit}
